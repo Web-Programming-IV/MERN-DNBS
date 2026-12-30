@@ -1,0 +1,18 @@
+{
+  "name": "digital-notice-board-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Digital Notice Board System (DNBS) – MERN Stack with Admin & Student Portals",
+  "scripts": {
+    "dev": "concurrently --kill-others -n API,WEB -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "verify:e2e": "npm --prefix backend run verify:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
