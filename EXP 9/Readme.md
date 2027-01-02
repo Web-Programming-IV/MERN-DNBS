@@ -61,19 +61,28 @@ To implement and demonstrate advanced **MongoDB** data operations inside the exi
 - `frontend/src/services/analyticsService.js` & `noticeService.js` — Axios API clients
 
 ## Verification Status
-- **Backend syntax & ESM checks:** Passed (`node --check` on all 12 modified/added files).
-- **Local unit & route verification:** **13/13 passed** (`Notice.schema.indexes()`, `validateAdvancedQuery` valid/invalid cases, all 7 new API routes mounted cleanly without `404` shadowing).
-- **Frontend production build (`vite build`):** Passed (`1708 modules transformed`, `0` errors).
-- **Live MongoDB Atlas test (`verifyAnalytics.js`):** Blocked from this machine's current IP by Atlas Network Access (`MongooseServerSelectionError: IP not whitelisted`). Re-run once your current IP is added in MongoDB Atlas Network Access:
-  ```powershell
-  npm --prefix Digital-Notice-Board-System/backend run verify:analytics
-  ```
+- **Live MongoDB Atlas Aggregation Suite (`verify:analytics`):** **21/21 passed, 0 failed** on live database `mern_programming_lab`
+  - Rejects unauthenticated (`401`) and student (`403`) access on `/api/analytics/*` and unauthenticated (`401`) on `/api/notices/advanced`.
+  - Dashboard `$facet` totals and draft counts match direct `Notice.countDocuments()`.
+  - Pipeline includes `$match`, `$addFields`, `$facet`, `$group`, `$sort`, `$limit`, `$lookup`, `$unwind`, `$project`.
+  - Department-wise exact counts verified (`CSE`: 2 active / 1 urgent, `ECE`: 1 expired).
+  - Priority-wise (`Urgent=2, Important=2, Normal=2`) and Category-wise (6 unique categories) exact counts verified.
+  - Recent activity enforces `$limit` and `$lookup` author join with zero `passwordHash` leakage.
+  - **9 active MongoDB indexes** verified on Atlas including weighted text index `notice_text_search`.
+  - Pagination (`page=1/2`, `limit=2`, `total=6`, `totalPages=3`), sorting (`priority`, `category`), date-range filtering (`2026-12-30..2027-01-02`), student scoping (`3` visible to CSE), and `400 INVALID_QUERY` validation all passed.
+- **Live Atlas E2E Regression (`verify:e2e`):** **26/26 passed, 0 failed**
+- **Live Socket.IO & Sorting Regression (`verify:ws`):** **14/14 passed, 0 failed**
+- **Frontend production build (`vite build`):** Passed (`1709 modules transformed`, `0` errors).
 
 ## Output Screenshots (`Output/`)
-> **Note:** Genuine live UI screenshots of the Advanced MongoDB Analytics dashboard, department-wise aggregation chart, and search/filter/pagination results must be captured against your live MongoDB Atlas cluster once your current IP is whitelisted (no mock or fabricated data is used). After connecting Atlas and logging in as Admin, capture:
-> 1. `Output/Analytics_Dashboard_Overview.png` — `/admin?tab=analytics` (KPIs, Priority Donut, Category & Trend charts)
-> 2. `Output/Analytics_Department_Aggregation.png` — Department-wise stacked bar chart, sortable table & Pipeline/Indexes inspector
-> 3. `Output/Analytics_Search_Filter_Pagination.png` — Date-range filtering, sorting & pagination results from `GET /api/notices/advanced`
+All three screenshots were captured live from the running DNBS v4.0 Admin Dashboard connected to **MongoDB Atlas (`mern_programming_lab`)**:
+- `Output/Analytics_Dashboard_Overview.png` — Live KPI cards (`7` total, `5` active, `0` expired, `1` scheduled, `1` draft, `2` pinned / `1` urgent), Department-wise stacked bar chart, and Priority-wise SVG Donut chart
+- `Output/Analytics_Department_Aggregation.png` — Expanded Pipeline Stages & **9 Active MongoDB Indexes** inspector, Department distribution, Priority breakdown, Category bars & Monthly Publishing Trend (`Dec 2026`, `Jan 2027`)
+- `Output/Analytics_Search_Filter_Pagination.png` — Live `GET /api/notices/advanced` table with Search, multi-facet filters, From/To Date pickers, Sort dropdown, `5 rows` selector, `$lookup` author join, and `Showing 1–5 of 7 notices · Page 1 of 2`
+
+![Advanced MongoDB Analytics Dashboard Overview](Output/Analytics_Dashboard_Overview.png)
+![Department Aggregation, Pipeline & Indexes Inspector](Output/Analytics_Department_Aggregation.png)
+![Advanced Search, Filtering & Pagination Results](Output/Analytics_Search_Filter_Pagination.png)
 
 ## Result
 Successfully implemented real MongoDB aggregation pipelines (`$match`, `$group`, `$sort`, `$project`, `$lookup`, `$limit`, `$skip`, `$facet`), compound & text indexing, strict query validation, role-aware server-side pagination, and a responsive **Advanced MongoDB Analytics** workspace inside the existing DNBS Admin Dashboard while preserving 100% of EXP 1–8 features.

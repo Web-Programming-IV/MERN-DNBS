@@ -199,6 +199,11 @@ npm.cmd --prefix backend run verify:ws
 ![Explorer Table View](EXP%208/Output/MongoDB_Explorer_Table_View.png)
 ![Explorer Student Scoped](EXP%208/Output/MongoDB_Explorer_Student_Scoped.png)
 
+### EXP 9 – Advanced MongoDB Analytics (Live Atlas Data)
+![Analytics Dashboard Overview](EXP%209/Output/Analytics_Dashboard_Overview.png)
+![Analytics Pipeline & Indexes](EXP%209/Output/Analytics_Department_Aggregation.png)
+![Analytics Search, Filter & Pagination](EXP%209/Output/Analytics_Search_Filter_Pagination.png)
+
 ### EXP 10 – Production Build, Cloud Config & Health API
 ![Production Build Success](EXP%2010/Output/Production_Build_Success.png)
 ![Deployment Configuration](EXP%2010/Output/Deployment_Configuration.png)
@@ -209,11 +214,14 @@ npm.cmd --prefix backend run verify:ws
 
 ## Testing & Verification Summary
 
-- **Frontend production build (`vite build`):** Passed (`1708 modules transformed`, `0` errors, chunk splitting active)
-- **EXP 10 Deployment Readiness Suite (`npm --prefix backend run verify:deploy`):** **14 passed, 0 failed**
+**Total automated live checks passing: 75 passed, 0 failed.**
+
+- **Frontend production build (`vite build`):** Passed (`1709 modules transformed`, `0` errors, chunk splitting active)
+- **Live EXP 9 Aggregation Suite (`npm --prefix backend run verify:analytics`):** **21 passed, 0 failed**
+  - Covers RBAC (`401`/`403`), `$facet` totals vs `countDocuments()`, department/priority/category exact counts, `$lookup` author join with `$limit`, **9 active MongoDB indexes** including `notice_text_search`, pagination, sorting (`priority`, `category`), date-range filtering, student scoping, and `400 INVALID_QUERY` validation.
+- **Live MongoDB Atlas E2E Suite (`npm run verify:e2e`):** **26 passed, 0 failed**
+  - Covers Atlas connectivity, student registration & privilege-escalation prevention, admin login, JWT protection (`401`/`403`), date validation, department isolation, draft privacy, full CRUD, persistence across backend restart, stats, and automatic cleanup.
+- **Live WebSocket & Sorting Suite (`npm run verify:ws`):** **14 passed, 0 failed**
+  - Covers unauthorized/invalid JWT rejection, role & department rooms, live `/api/health` realtime count, CSE/ECE isolation, Draft privacy, `CSE → ECE` retargeting, duplicate-free campus broadcasts, live delete broadcasts, and EXP 8 MongoDB sorting queries.
+- **EXP 10 Deployment Readiness Suite (`npm --prefix backend run verify:deployment`):** **14 passed, 0 failed**
   - Covers strict production env validation, masked MongoDB URI, `/api/health` (`200`) & `/api/health/ready` (`503` when DB disconnected), CORS allowlist/normalization/blocking, Helmet headers, clean 404 JSON without stack traces, `vercel.json` rewrites, config files, and zero tracked `.env` files.
-- **EXP 9 Local Unit & Route Verification:** **13 passed, 0 failed**
-  - Covers Notice compound & text indexes, `validateAdvancedQuery` positive & negative validation cases, and Express route mounting for all 7 new endpoints.
-- **Live MongoDB Atlas E2E Suite (`npm run verify:e2e`):** Previously **26 passed, 0 failed** *(re-run after whitelisting current IP in MongoDB Atlas Network Access)*
-- **Live WebSocket & Sorting Suite (`npm run verify:ws`):** Previously **14 passed, 0 failed** *(re-run after whitelisting current IP in MongoDB Atlas Network Access)*
-- **Live EXP 9 Aggregation Suite (`npm --prefix backend run verify:analytics`):** Ready to execute once current IP is whitelisted in MongoDB Atlas Network Access.
