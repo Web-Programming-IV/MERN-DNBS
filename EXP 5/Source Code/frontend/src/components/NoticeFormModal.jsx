@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Megaphone, Pin, Save, X } from 'lucide-react';
 import {
   DEPARTMENTS,
@@ -42,6 +42,14 @@ export default function NoticeFormModal({ notice, onClose, onSave }) {
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !busy) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [busy, onClose]);
 
   const update = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -186,27 +194,45 @@ export default function NoticeFormModal({ notice, onClose, onSave }) {
           </div>
 
           <div className="form-field">
-            <label className="form-label" htmlFor="notice-priority">Priority Level</label>
-            <select
-              id="notice-priority"
-              className="form-select"
-              value={form.priority}
-              onChange={(e) => update('priority', e.target.value)}
-            >
-              {NOTICE_PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
-            </select>
+            <label className="form-label" id="notice-priority-label">Priority Level</label>
+            <div className="pill-radio-group" role="radiogroup" aria-labelledby="notice-priority-label">
+              {NOTICE_PRIORITIES.map((p) => {
+                const active = form.priority === p;
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    className={`pill-radio-btn ${active ? `active-${p.toLowerCase()}` : ''}`}
+                    onClick={() => update('priority', p)}
+                  >
+                    {p}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="form-field">
-            <label className="form-label" htmlFor="notice-status">Publishing Status</label>
-            <select
-              id="notice-status"
-              className="form-select"
-              value={form.status}
-              onChange={(e) => update('status', e.target.value)}
-            >
-              {NOTICE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-            </select>
+            <label className="form-label" id="notice-status-label">Publishing Status</label>
+            <div className="pill-radio-group" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }} role="radiogroup" aria-labelledby="notice-status-label">
+              {NOTICE_STATUSES.map((s) => {
+                const active = form.status === s;
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    className={`pill-radio-btn ${active ? `active-${s.toLowerCase()}` : ''}`}
+                    onClick={() => update('status', s)}
+                  >
+                    {s}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="form-field">

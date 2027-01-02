@@ -16,10 +16,15 @@ async function startServer() {
   const server = http.createServer(app);
   initSocketServer(server);
 
-  server.listen(env.port, () => {
-    console.log(`[DNBS API] Running at http://localhost:${env.port}`);
-    console.log(`[DNBS API] Health check: http://localhost:${env.port}/api/health`);
+  server.listen(env.port, env.host, () => {
+    const label = env.isProduction ? `${env.host}:${env.port}` : `http://localhost:${env.port}`;
+    console.log(`[DNBS API] Running (${env.nodeEnv}) on ${label}`);
+    console.log(`[DNBS API] Health check endpoint: /api/health`);
+    console.log(`[DNBS API] Readiness check endpoint: /api/health/ready`);
     console.log(`[DNBS WS]  Socket.IO real-time gateway enabled`);
+    if (env.clientOrigins.length > 0) {
+      console.log(`[DNBS CORS] Allowed origins: ${env.clientOrigins.join(', ')}`);
+    }
   });
 
   const shutdown = async (signal) => {

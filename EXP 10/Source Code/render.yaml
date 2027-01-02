@@ -1,0 +1,29 @@
+# Render Blueprint for Digital Notice Board System (DNBS) Backend
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: dnbs-backend-api
+    runtime: node
+    plan: free
+    rootDir: Digital-Notice-Board-System/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "false"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: MONGOOSE_AUTO_INDEX
+        value: "true"

@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "description": "Express & MongoDB REST API for the Digital Notice Board System (DNBS)",
   "main": "src/server.js",
   "scripts": {
@@ -10,7 +13,10 @@
     "dev": "nodemon src/server.js",
     "seed": "node src/scripts/seed.js",
     "verify:e2e": "node src/scripts/verifyDnbsE2E.js",
-    "verify:ws": "node src/scripts/verifyRealtimeWS.js"
+    "verify:ws": "node src/scripts/verifyRealtimeWS.js",
+    "verify:analytics": "node src/scripts/verifyAnalytics.js",
+    "verify:deploy": "node src/scripts/verifyDeployment.js",
+    "verify:deployment": "node src/scripts/verifyDeployment.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

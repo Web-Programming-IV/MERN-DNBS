@@ -45,13 +45,16 @@ export default function Navbar({ apiStatus }) {
             </div>
             <div className="brand-text">
               <strong>Campus DNBS</strong>
-              <span>Digital Notice Board</span>
+              <span>Hindustan Institute of Technology</span>
             </div>
           </Link>
 
           <nav className="nav-links" aria-label="Main navigation">
             <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               Home
+            </NavLink>
+            <NavLink to="/system" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              API &amp; Status
             </NavLink>
             {isAuthenticated && user?.role === 'admin' && (
               <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
@@ -138,6 +141,9 @@ export default function Navbar({ apiStatus }) {
         <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>
             Home
+          </NavLink>
+          <NavLink to="/system" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>
+            API &amp; Status
           </NavLink>
           {isAuthenticated && (
             <>

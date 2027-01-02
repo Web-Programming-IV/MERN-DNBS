@@ -5,6 +5,7 @@ export const noticeService = {
   getMeta: () => api.get('/notices/meta').then((r) => r.data),
   getPublic: (limit = 6) => api.get('/notices/public', { params: { limit } }).then((r) => r.data),
   list: (params = {}) => api.get('/notices', { params }).then((r) => r.data),
+  listAdvanced: (params = {}) => api.get('/notices/advanced', { params }).then((r) => r.data),
   stats: () => api.get('/notices/stats').then((r) => r.data),
   getById: (id) => api.get(`/notices/${id}`).then((r) => r.data),
   create: (payload) => api.post('/notices', payload).then((r) => r.data),

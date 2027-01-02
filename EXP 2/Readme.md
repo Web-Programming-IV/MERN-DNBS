@@ -47,5 +47,10 @@ To design Mongoose schemas (`User` and `Notice`) and build RESTful CRUD API endp
 ![REST API Metadata](Output/REST_API_Metadata.png)
 ![Admin CRUD Table](Output/Admin_CRUD_Table.png)
 
+### Design System v4.0 Interactive REST API Explorer
+- `Output/DNBS_v4_API_Explorer.png` — Live interactive REST API Explorer & response inspector (`/system`) showing HTTP status, latency (`ms`), and Copy JSON support
+
+![DNBS v4.0 API Explorer](Output/DNBS_v4_API_Explorer.png)
+
 ## Result
 Successfully implemented and verified Express.js REST APIs backed by MongoDB Atlas with full CRUD operations, schema validation, department filtering, and scheduled expiry logic.

@@ -6,6 +6,7 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronUp,
+  Copy,
   Database,
   FileText,
   Filter,
@@ -22,6 +23,7 @@ import { noticeService } from '../services/noticeService.js';
 import { extractApiError } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSocket } from '../context/SocketContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 import {
   DEPARTMENTS,
   NOTICE_CATEGORIES,
@@ -40,6 +42,7 @@ export default function MongoExplorerPage() {
   useDocumentTitle('MongoDB Notice Explorer');
   const { user } = useAuth();
   const { noticeEventVersion } = useSocket();
+  const toast = useToast();
   const outletCtx = useOutletContext() || {};
   const apiStatus = outletCtx.apiStatus;
   const isAdmin = user?.role === 'admin';
@@ -48,6 +51,7 @@ export default function MongoExplorerPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [lastFetchedAt, setLastFetchedAt] = useState(null);
+  const [queryLatencyMs, setQueryLatencyMs] = useState(null);
   const [viewMode, setViewMode] = useState('grid');
   const [showQueryInfo, setShowQueryInfo] = useState(false);
 
@@ -80,8 +84,10 @@ export default function MongoExplorerPage() {
     if (!opts.silent) setLoading(true);
     setError('');
     try {
+      const started = performance.now();
       const params = buildParams();
       const res = await noticeService.list(params);
+      setQueryLatencyMs(Math.round(performance.now() - started));
       setNotices(Array.isArray(res.data) ? res.data : []);
       setLastFetchedAt(new Date());
     } catch (err) {
@@ -138,9 +144,9 @@ export default function MongoExplorerPage() {
 
   return (
     <div className="page-container stack">
-      <div className="page-header-row">
+      <div className="portal-hero-banner page-header-row">
         <div>
-          <span className="section-eyebrow">Live MongoDB → React Data Integration</span>
+          <span className="section-eyebrow">Hindustan Institute of Technology · Live MongoDB → React</span>
           <h1>Notice Explorer</h1>
           <p>
             Query live campus notices directly from MongoDB Atlas with dynamic search, multi-facet filtering, sorting, and automatic real-time sync.
@@ -309,8 +315,21 @@ export default function MongoExplorerPage() {
 
         {showQueryInfo && (
           <div className="query-preview-box">
-            <div className="text-xs text-muted" style={{ marginBottom: 4 }}>
-              Active REST Endpoint (authenticated via Bearer JWT · role: <strong>{user?.role}</strong>)
+            <div className="row-between" style={{ marginBottom: 6, gap: '0.5rem' }}>
+              <span className="text-xs text-muted">
+                Active REST Endpoint (Bearer JWT · role: <strong>{user?.role}</strong>
+                {queryLatencyMs !== null ? ` · ${queryLatencyMs} ms` : ''})
+              </span>
+              <button
+                type="button"
+                className="copy-mini-btn"
+                onClick={() => {
+                  navigator.clipboard?.writeText(queryPreview);
+                  toast.success('REST query URL copied.');
+                }}
+              >
+                <Copy size={11} /> Copy Query
+              </button>
             </div>
             <code className="mono text-sm">GET {queryPreview}</code>
           </div>

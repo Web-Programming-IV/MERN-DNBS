@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   addNotice,
   editNotice,
+  getAdvancedNotices,
   getMetadata,
   getNotice,
   getNotices,
@@ -10,7 +11,7 @@ import {
   removeNotice,
 } from '../controllers/noticeController.js';
 import { requireAuth, requireDatabase, requireRole } from '../middleware/authMiddleware.js';
-import { validateNoticeBody } from '../middleware/validateMiddleware.js';
+import { validateAdvancedQuery, validateNoticeBody } from '../middleware/validateMiddleware.js';
 
 const router = Router();
 
@@ -24,6 +25,7 @@ router.get('/public', requireDatabase, getPublicNotices);
 router.use(requireAuth);
 
 router.get('/', getNotices);
+router.get('/advanced', validateAdvancedQuery, getAdvancedNotices);
 router.get('/stats', getNoticeStats);
 router.get('/:id', getNotice);
 

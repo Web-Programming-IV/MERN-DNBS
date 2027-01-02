@@ -35,7 +35,8 @@ A complete full-stack **Digital Notice Board System** built on the **MERN Stack*
 ## API Endpoints
 
 ### System
-- `GET /api/health` — Backend uptime and live MongoDB Atlas status
+- `GET /api/health` — Backend uptime, runtime metrics, Socket.IO presence, and masked MongoDB Atlas status
+- `GET /api/health/ready` — Readiness probe (`200 ready` when DB connected, `503 unavailable` otherwise)
 - `POST /api/health/db/retry` — Retry MongoDB connection
 
 ### Authentication
@@ -48,11 +49,33 @@ A complete full-stack **Digital Notice Board System** built on the **MERN Stack*
 - `GET /api/notices/meta` — Dropdown metadata (categories, departments, priorities, statuses)
 - `GET /api/notices/public` — Active campus-wide announcements for landing page
 - `GET /api/notices` — Role-aware notice list (`Bearer JWT`)
+- `GET /api/notices/advanced` — Role-aware aggregation search, filtering, date-range, sorting, author `$lookup`, and server-side pagination (`Bearer JWT`)
 - `GET /api/notices/stats` — Role-aware KPI counts (`Bearer JWT`)
 - `GET /api/notices/:id` — Single notice details (`Bearer JWT`)
 - `POST /api/notices` — Create notice (`Admin only`)
 - `PUT /api/notices/:id` — Update notice (`Admin only`)
 - `DELETE /api/notices/:id` — Delete notice (`Admin only`)
+
+### Advanced MongoDB Analytics (EXP 9 – Admin Only)
+- `GET /api/analytics/dashboard` — Full `$facet` dashboard aggregation (summary, department, priority, category, monthly trend, recent activity)
+- `GET /api/analytics/departments` — Department-wise `$group` / `$project` / `$sort` statistics
+- `GET /api/analytics/priorities` — Priority-wise breakdown (`Urgent`, `Important`, `Normal`)
+- `GET /api/analytics/categories` — Category-wise breakdown with urgent counts
+- `GET /api/analytics/recent` — Recent notice activity joined with `users` via `$lookup` + `$limit`
+- `GET /api/analytics/indexes` — Active MongoDB indexes on the `notices` collection
+
+## Cloud Deployment (EXP 10)
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for the complete step-by-step guide covering MongoDB Atlas, Render (`../render.yaml`), Vercel (`frontend/vercel.json`), environment variables, CORS, Socket.IO, SPA routing, and troubleshooting.
+
+## Running Verification Suites
+
+```powershell
+npm.cmd --prefix backend run verify:deploy     # EXP 10 cloud readiness (14 checks)
+npm.cmd --prefix backend run verify:analytics  # EXP 9 live MongoDB aggregation suite
+npm.cmd run verify:e2e                         # EXP 1–8 live Atlas E2E suite
+npm.cmd --prefix backend run verify:ws         # EXP 7–8 Socket.IO & sorting suite
+```
 
 ## Running the Project
 

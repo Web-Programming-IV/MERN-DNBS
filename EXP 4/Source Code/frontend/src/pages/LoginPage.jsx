@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { BellRing, Building2, Eye, EyeOff, KeyRound, Radio, ShieldCheck } from 'lucide-react';
+import { BellRing, Building2, Eye, EyeOff, GraduationCap, KeyRound, Radio, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { extractApiError } from '../services/api.js';
@@ -69,7 +69,11 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div style={{ marginTop: '2.2rem' }}>
+          <span className="auth-crest">
+            <GraduationCap size={13} /> Hindustan Institute of Technology
+          </span>
+
+          <div style={{ marginTop: '1.5rem' }}>
             <h2>Stay ahead of every campus circular.</h2>
             <p style={{ color: '#cbd5e1', marginTop: '0.75rem', fontSize: '0.94rem' }}>
               Sign in with your college Administrator or Student credentials to access real-time department notices, exam updates, and MongoDB-powered search.

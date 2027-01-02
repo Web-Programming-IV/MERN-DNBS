@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Activity,
+  BarChart3,
   Bell,
   BellRing,
   Database,
@@ -47,7 +49,10 @@ export default function DashboardLayout({ children }) {
 
   const navItems = [
     ...(isAdmin
-      ? [{ to: '/admin', label: 'Admin Dashboard', icon: LayoutDashboard, exact: true }]
+      ? [
+          { to: '/admin', label: 'Admin Dashboard', icon: LayoutDashboard, exact: true, matchTab: 'manage' },
+          { to: '/admin?tab=analytics', label: 'MongoDB Analytics', icon: BarChart3, tag: 'EXP 9', matchTab: 'analytics' },
+        ]
       : []),
     {
       to: '/student',
@@ -62,15 +67,21 @@ export default function DashboardLayout({ children }) {
       icon: Radio,
       badge: unreadCount > 0 ? unreadCount : null,
     },
+    { to: '/system', label: 'API & Deployment', icon: Activity, tag: 'EXP 10' },
     { to: '/profile', label: 'Profile & Settings', icon: User },
   ];
 
   const pageTitle = (() => {
     const p = location.pathname;
-    if (p.startsWith('/admin')) return 'Admin Dashboard';
+    if (p.startsWith('/admin')) {
+      return location.search.includes('tab=analytics')
+        ? 'Advanced MongoDB Analytics'
+        : 'Admin Dashboard';
+    }
     if (p.startsWith('/student')) return isAdmin ? 'Campus Notice Board' : 'Student Notice Board';
     if (p.startsWith('/explorer')) return 'MongoDB Notice Explorer';
     if (p.startsWith('/live')) return 'Real-Time Updates';
+    if (p.startsWith('/system')) return 'API Explorer & System Status';
     if (p.startsWith('/notices/')) return 'Notice Details';
     if (p.startsWith('/profile')) return 'Profile & Settings';
     return 'Campus Portal';
@@ -112,7 +123,7 @@ export default function DashboardLayout({ children }) {
             </div>
             <div className="brand-text">
               <strong>Campus DNBS</strong>
-              <span>{isAdmin ? 'Admin Portal' : 'Student Portal'}</span>
+              <span>HIT · {isAdmin ? 'Admin Portal' : 'Student Portal'}</span>
             </div>
           </Link>
           <button
@@ -143,12 +154,20 @@ export default function DashboardLayout({ children }) {
 
         <div className="sidebar-section-label">Workspace</div>
         <nav className="sidebar-nav">
-          {navItems.map(({ to, label, icon: Icon, exact, badge, tag }) => (
+          {navItems.map(({ to, label, icon: Icon, exact, badge, tag, matchTab }) => (
             <NavLink
               key={to}
               to={to}
               end={exact}
-              className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => {
+                let active = isActive;
+                if (matchTab === 'analytics') {
+                  active = location.pathname === '/admin' && location.search.includes('tab=analytics');
+                } else if (matchTab === 'manage') {
+                  active = location.pathname === '/admin' && !location.search.includes('tab=analytics');
+                }
+                return `sidebar-link ${active ? 'active' : ''}`;
+              }}
               onClick={() => setSidebarOpen(false)}
             >
               <Icon size={18} />

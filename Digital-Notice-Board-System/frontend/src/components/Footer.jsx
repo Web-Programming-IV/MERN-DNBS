@@ -13,12 +13,12 @@ export default function Footer() {
               </div>
               <div className="brand-text">
                 <strong style={{ color: '#ffffff' }}>Digital Notice Board System</strong>
-                <span style={{ color: '#94a3b8' }}>Campus Announcements &amp; Updates</span>
+                <span style={{ color: '#94a3b8' }}>Hindustan Institute of Technology</span>
               </div>
             </div>
             <p>
-              Centralized academic portal delivering timely examination schedules, college events,
-              holidays, and department-wise notices with secure role-based access.
+              Centralized academic communication portal delivering timely examination schedules, college events,
+              holidays, and department-wise notices with real-time Socket.IO alerts and role-based security.
             </p>
           </div>
 
@@ -26,6 +26,7 @@ export default function Footer() {
             <h4>Quick Links</h4>
             <div className="footer-links">
               <Link to="/">Campus Home</Link>
+              <Link to="/system">API Explorer &amp; System Status</Link>
               <Link to="/login">Admin &amp; Student Login</Link>
               <Link to="/register">Student Registration</Link>
               <Link to="/student">Student Notice Board</Link>
@@ -55,8 +56,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Digital Notice Board System (DNBS). All rights reserved.</span>
-          <span className="mono" style={{ fontSize: '0.76rem' }}>MERN Stack · JWT Secured · MongoDB Atlas</span>
+          <span>&copy; {new Date().getFullYear()} Digital Notice Board System (DNBS) · Hindustan Institute of Technology.</span>
+          <span className="mono" style={{ fontSize: '0.76rem' }}>MERN Stack · JWT Secured · Socket.IO · MongoDB Atlas</span>
         </div>
       </div>
     </footer>

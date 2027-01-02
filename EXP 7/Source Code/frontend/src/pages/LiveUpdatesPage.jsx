@@ -53,9 +53,9 @@ export default function LiveUpdatesPage() {
 
   return (
     <div className="page-container stack">
-      <div className="page-header-row">
+      <div className="portal-hero-banner page-header-row">
         <div>
-          <span className="section-eyebrow">Real-Time WebSocket Stream · Socket.IO</span>
+          <span className="section-eyebrow">Hindustan Institute of Technology · Socket.IO Real-Time Stream</span>
           <h1>Live Campus Updates</h1>
           <p>
             Authenticated WebSocket channel delivering instant notice creation, updates, and deletions for{' '}

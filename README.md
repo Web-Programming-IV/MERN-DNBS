@@ -1,8 +1,8 @@
-# Digital Notice Board System (DNBS) – MERN Stack (EXP 1–8)
+# Digital Notice Board System (DNBS) – MERN Stack (EXP 1–10)
 
-A complete, full-stack, real-time **Digital Notice Board System (DNBS)** built with **MongoDB Atlas, Express.js, React 18 (Vite), Node.js, JWT Authentication, and Socket.IO**.
+A complete, full-stack, real-time, cloud-ready **Digital Notice Board System (DNBS)** for **Hindustan Institute of Technology**, built with **MongoDB Atlas, Express.js, React 18 (Vite), Node.js, JWT Authentication, and Socket.IO**.
 
-Designed as a modern, responsive college communication portal with role-based **Admin** and **Student** workspaces, department-wise notice targeting, scheduled publishing & expiry lifecycle, instant WebSocket alerts, and a live MongoDB-to-React Notice Explorer.
+Designed with **Design System v4.0** (Light & Dark themes, responsive sidebar shell, tabular numerals, accessible focus rings, institutional print letterhead, live REST API Explorer, and cloud readiness view) covering role-based **Admin** and **Student** workspaces, department-wise notice targeting, scheduled publishing & expiry lifecycle, instant WebSocket alerts, live MongoDB-to-React Notice Explorer, **Advanced MongoDB Aggregation Analytics** (EXP 9), and **Cloud Production Deployment Readiness** for Render + Vercel + MongoDB Atlas (EXP 10).
 
 ---
 
@@ -80,7 +80,10 @@ MERN-DNBS/
 ├── EXP 5/                              # Form Validation and Error Handling in React
 ├── EXP 6/                              # Connecting Frontend with Backend (Full-Stack)
 ├── EXP 7/                              # Real-Time Web Application using WebSockets (Socket.IO)
-└── EXP 8/                              # Integrating MongoDB with React for Data Display
+├── EXP 8/                              # Integrating MongoDB with React for Data Display
+├── EXP 9/                              # Advanced Data Operations with MongoDB (Aggregations, Indexing & Pagination)
+├── EXP 10/                             # Deployment of MERN Application on Cloud (Render + Vercel + Atlas)
+└── render.yaml                         # Render Web Service Blueprint for DNBS Backend API
 ```
 
 ---
@@ -142,7 +145,7 @@ npm.cmd --prefix backend run verify:ws
 
 ---
 
-## Experiments Overview (EXP 1 – EXP 8)
+## Experiments Overview (EXP 1 – EXP 10)
 
 | Exp | Title | Folder | Highlights |
 | --- | --- | --- | --- |
@@ -154,12 +157,21 @@ npm.cmd --prefix backend run verify:ws
 | **EXP 6** | Connecting Frontend with Backend | [EXP 6/Readme.md](EXP%206/Readme.md) | Full-stack CRUD modal, print detail view & mobile responsive UI |
 | **EXP 7** | Real-Time Web Application using WebSockets | [EXP 7/Readme.md](EXP%207/Readme.md) | Socket.IO JWT rooms, live console, drawer, toasts & dedupe |
 | **EXP 8** | Integrating MongoDB with React for Data Display | [EXP 8/Readme.md](EXP%208/Readme.md) | Notice Explorer, search, filters, sorting & auto-sync |
+| **EXP 9** | Advanced Data Operations with MongoDB | [EXP 9/Readme.md](EXP%209/Readme.md) | `$facet`/`$match`/`$group`/`$lookup`/`$sort`/`$limit` analytics, indexes, date-range & pagination |
+| **EXP 10** | Deployment of MERN Application on Cloud | [EXP 10/Readme.md](EXP%2010/Readme.md) | Production env hardening, CORS, `/api/health/ready`, `render.yaml`, `vercel.json` & [DEPLOYMENT.md](Digital-Notice-Board-System/DEPLOYMENT.md) |
 
 ---
 
 ## Actual Application Screenshots
 
-### EXP 1 – Homepage & Mobile Responsive UI
+### Upgraded DNBS v4.0 UI (Hindustan Institute of Technology)
+![DNBS v4 Homepage](EXP%201/Output/DNBS_v4_Homepage.png)
+![DNBS v4 Mobile](EXP%201/Output/DNBS_v4_Homepage_Mobile.png)
+![DNBS v4 API Explorer & System Status](EXP%202/Output/DNBS_v4_API_Explorer.png)
+![DNBS v4 Login](EXP%204/Output/DNBS_v4_Login.png)
+![DNBS v4 Register](EXP%204/Output/DNBS_v4_Register.png)
+
+### EXP 1 – Homepage & Mobile Responsive UI (Baseline)
 ![Homepage](EXP%201/Output/MERN_Project_Homepage.png)
 ![Homepage Mobile](EXP%201/Output/MERN_Homepage_Mobile.png)
 
@@ -187,12 +199,21 @@ npm.cmd --prefix backend run verify:ws
 ![Explorer Table View](EXP%208/Output/MongoDB_Explorer_Table_View.png)
 ![Explorer Student Scoped](EXP%208/Output/MongoDB_Explorer_Student_Scoped.png)
 
+### EXP 10 – Production Build, Cloud Config & Health API
+![Production Build Success](EXP%2010/Output/Production_Build_Success.png)
+![Deployment Configuration](EXP%2010/Output/Deployment_Configuration.png)
+![Production Health API](EXP%2010/Output/Production_Health_API.png)
+![System Status & Readiness UI](EXP%2010/Output/System_Status_Readiness.png)
+
 ---
 
 ## Testing & Verification Summary
 
-- **Frontend production build (`vite build`):** Passed (`1706 modules transformed`, `0` errors)
-- **Live MongoDB Atlas E2E Suite (`npm run verify:e2e`):** **26 passed, 0 failed**
-  - Covers Atlas connectivity, student registration & privilege-escalation prevention, admin login, JWT protection (`401`/`403`), date validation, department isolation, draft privacy, full CRUD, persistence across backend restart, stats, and automatic cleanup.
-- **Live WebSocket & Sorting Suite (`npm run verify:ws`):** **14 passed, 0 failed**
-  - Covers unauthorized/invalid JWT rejection, role & department rooms, live `/api/health` realtime count, CSE/ECE isolation, Draft privacy, `CSE → ECE` retargeting, duplicate-free campus broadcasts, live delete broadcasts, and EXP 8 MongoDB sorting queries.
+- **Frontend production build (`vite build`):** Passed (`1708 modules transformed`, `0` errors, chunk splitting active)
+- **EXP 10 Deployment Readiness Suite (`npm --prefix backend run verify:deploy`):** **14 passed, 0 failed**
+  - Covers strict production env validation, masked MongoDB URI, `/api/health` (`200`) & `/api/health/ready` (`503` when DB disconnected), CORS allowlist/normalization/blocking, Helmet headers, clean 404 JSON without stack traces, `vercel.json` rewrites, config files, and zero tracked `.env` files.
+- **EXP 9 Local Unit & Route Verification:** **13 passed, 0 failed**
+  - Covers Notice compound & text indexes, `validateAdvancedQuery` positive & negative validation cases, and Express route mounting for all 7 new endpoints.
+- **Live MongoDB Atlas E2E Suite (`npm run verify:e2e`):** Previously **26 passed, 0 failed** *(re-run after whitelisting current IP in MongoDB Atlas Network Access)*
+- **Live WebSocket & Sorting Suite (`npm run verify:ws`):** Previously **14 passed, 0 failed** *(re-run after whitelisting current IP in MongoDB Atlas Network Access)*
+- **Live EXP 9 Aggregation Suite (`npm --prefix backend run verify:analytics`):** Ready to execute once current IP is whitelisted in MongoDB Atlas Network Access.

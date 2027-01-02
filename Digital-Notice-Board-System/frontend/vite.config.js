@@ -7,4 +7,21 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  preview: {
+    port: 4173,
+    strictPort: true,
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          network: ['axios', 'socket.io-client'],
+          icons: ['lucide-react'],
+        },
+      },
+    },
+  },
 });

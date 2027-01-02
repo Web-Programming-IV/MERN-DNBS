@@ -80,7 +80,11 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <div style={{ marginTop: '2.2rem' }}>
+          <span className="auth-crest">
+            <GraduationCap size={13} /> Hindustan Institute of Technology
+          </span>
+
+          <div style={{ marginTop: '1.5rem' }}>
             <h2>Create your student portal account.</h2>
             <p style={{ color: '#cbd5e1', marginTop: '0.75rem', fontSize: '0.94rem' }}>
               Register once with your department and receive instant academic circulars, exam schedules, and campus event updates in real time.

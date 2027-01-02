@@ -8,6 +8,7 @@ import {
   listPublicNotices,
   updateNotice,
 } from '../services/noticeService.js';
+import { listAdvancedNoticesForUser } from '../services/analyticsService.js';
 import { NOTICE_CATEGORIES, NOTICE_PRIORITIES, NOTICE_STATUSES } from '../models/Notice.js';
 import { DEPARTMENTS, STUDENT_DEPARTMENTS } from '../models/User.js';
 import { emitNoticeCreated, emitNoticeDeleted, emitNoticeUpdated } from '../socket/socketServer.js';
@@ -40,6 +41,19 @@ export const getNotices = asyncHandler(async (req, res) => {
     success: true,
     count: notices.length,
     data: notices,
+  });
+});
+
+export const getAdvancedNotices = asyncHandler(async (req, res) => {
+  const result = await listAdvancedNoticesForUser(req.user, req.validatedQuery || {});
+  res.json({
+    success: true,
+    count: result.items.length,
+    pagination: result.pagination,
+    sort: result.sort,
+    filters: result.filters,
+    pipelineStages: result.pipelineStages,
+    data: result.items,
   });
 });
 

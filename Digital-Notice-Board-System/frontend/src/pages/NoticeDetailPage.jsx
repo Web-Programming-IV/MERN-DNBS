@@ -104,6 +104,10 @@ export default function NoticeDetailPage() {
         <article className={`card notice-detail-card tone-${catTone}`}>
           <div className="notice-detail-bar" aria-hidden="true" />
           <div className="notice-detail-inner stack">
+            <div className="print-letterhead">
+              <h2>HINDUSTAN INSTITUTE OF TECHNOLOGY</h2>
+              <p>Digital Notice Board System (DNBS) · Official Campus Circular</p>
+            </div>
             <div className="row" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
               <span className={`cat-pill cat-${catTone}`}>{notice.category}</span>
               <span className="tag">

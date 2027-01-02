@@ -37,5 +37,12 @@ To implement secure Admin and Student authentication using `bcryptjs` password h
 ![JWT Student Registration](Output/JWT_Student_Registration.png)
 ![JWT Protected Admin Dashboard](Output/JWT_Protected_Admin_Dashboard.png)
 
+### Design System v4.0 Auth Screens (Hindustan Institute of Technology)
+- `Output/DNBS_v4_Login.png` — Upgraded split-screen login with institutional crest
+- `Output/DNBS_v4_Register.png` — Upgraded student registration with live password strength meter & department selector
+
+![DNBS v4.0 Login](Output/DNBS_v4_Login.png)
+![DNBS v4.0 Register](Output/DNBS_v4_Register.png)
+
 ## Result
 Successfully implemented secure bcrypt + JWT authentication with strict role separation between Administrators and Students, preventing unauthenticated access (`401`), privilege escalation, and unauthorized notice mutations (`403`).

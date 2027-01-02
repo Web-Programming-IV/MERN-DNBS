@@ -60,9 +60,9 @@ export default function ProfilePage() {
 
   return (
     <div className="page-container stack">
-      <div className="page-header-row">
+      <div className="portal-hero-banner page-header-row">
         <div>
-          <span className="section-eyebrow">Account Settings</span>
+          <span className="section-eyebrow">Hindustan Institute of Technology · Account Settings</span>
           <h1>Profile &amp; Department</h1>
           <p>Update your personal details and department to keep your notice feed and live notifications accurate.</p>
         </div>

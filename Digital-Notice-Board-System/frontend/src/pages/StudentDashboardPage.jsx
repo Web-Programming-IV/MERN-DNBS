@@ -77,10 +77,10 @@ export default function StudentDashboardPage() {
 
   return (
     <div className="page-container stack">
-      <div className="page-header-row">
+      <div className="portal-hero-banner page-header-row">
         <div>
           <span className="section-eyebrow">
-            {isAdmin ? 'Active Campus Preview' : `${user?.department} Department Feed`}
+            Hindustan Institute of Technology · {isAdmin ? 'Active Campus Preview' : `${user?.department} Department Feed`}
           </span>
           <h1>Welcome, {user?.name?.split(' ')[0]}</h1>
           <p>

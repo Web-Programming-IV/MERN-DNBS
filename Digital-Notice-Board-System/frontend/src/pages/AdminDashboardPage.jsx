@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Activity,
   AlertCircle,
+  BarChart3,
   CalendarClock,
   Clock3,
   FileEdit,
@@ -34,11 +35,18 @@ import NoticeCard from '../components/NoticeCard.jsx';
 import NoticeFormModal from '../components/NoticeFormModal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import AlertBanner from '../components/AlertBanner.jsx';
+import AdvancedAnalyticsSection from '../components/AdvancedAnalyticsSection.jsx';
 import { CardsSkeleton, StatsSkeleton, TableSkeleton } from '../components/SkeletonLoader.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 export default function AdminDashboardPage() {
   useDocumentTitle('Admin Dashboard');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get('tab') === 'analytics' ? 'analytics' : 'manage';
+  const setActiveTab = (tab) => {
+    if (tab === 'analytics') setSearchParams({ tab: 'analytics' });
+    else setSearchParams({});
+  };
   const { user } = useAuth();
   const { noticeEventVersion, presence } = useSocket();
   const toast = useToast();
@@ -149,12 +157,12 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="page-container stack">
-      <div className="page-header-row">
+      <div className="portal-hero-banner page-header-row">
         <div>
-          <span className="section-eyebrow">Administrator Workspace</span>
+          <span className="section-eyebrow">Hindustan Institute of Technology · Administrator Workspace</span>
           <h1>Notice Board Management</h1>
           <p>
-            Welcome, {user?.name}. Create, edit, schedule, pin, and broadcast notices in real time across campus departments.
+            Welcome, {user?.name}. Create, edit, schedule, pin, analyze, and broadcast notices in real time across campus departments.
           </p>
         </div>
         <div className="row" style={{ gap: '0.55rem' }}>
@@ -173,6 +181,32 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
+      {/* Admin Dashboard Workspace Tabs */}
+      <div className="admin-tab-bar" role="tablist" aria-label="Admin workspace sections">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'manage'}
+          className={`admin-tab-btn ${activeTab === 'manage' ? 'active' : ''}`}
+          onClick={() => setActiveTab('manage')}
+        >
+          <FileText size={15} /> Notice Management
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'analytics'}
+          className={`admin-tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
+          onClick={() => setActiveTab('analytics')}
+        >
+          <BarChart3 size={15} /> Advanced MongoDB Analytics
+        </button>
+      </div>
+
+      {activeTab === 'analytics' ? (
+        <AdvancedAnalyticsSection />
+      ) : (
+        <>
       {!initialLoaded && loading ? (
         <StatsSkeleton count={6} />
       ) : (
@@ -377,6 +411,8 @@ export default function AdminDashboardPage() {
             </tbody>
           </table>
         </div>
+      )}
+        </>
       )}
 
       {modalState && (

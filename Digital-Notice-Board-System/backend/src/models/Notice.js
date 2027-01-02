@@ -112,5 +112,12 @@ noticeSchema.pre('validate', function validateDates(next) {
 
 noticeSchema.index({ status: 1, publishAt: 1, expiresAt: 1 });
 noticeSchema.index({ department: 1, category: 1, pinned: -1, publishAt: -1 });
+noticeSchema.index({ priority: 1, status: 1, expiresAt: 1 });
+noticeSchema.index({ createdBy: 1, createdAt: -1 });
+noticeSchema.index({ createdAt: -1 });
+noticeSchema.index(
+  { title: 'text', description: 'text', category: 'text', department: 'text' },
+  { name: 'notice_text_search', weights: { title: 10, category: 4, department: 3, description: 1 } }
+);
 
 export default mongoose.model('Notice', noticeSchema);

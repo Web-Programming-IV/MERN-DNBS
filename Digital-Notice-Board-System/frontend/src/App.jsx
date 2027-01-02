@@ -10,6 +10,7 @@ import MongoExplorerPage from './pages/MongoExplorerPage.jsx';
 import LiveUpdatesPage from './pages/LiveUpdatesPage.jsx';
 import NoticeDetailPage from './pages/NoticeDetailPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import SystemStatusPage from './pages/SystemStatusPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -38,6 +39,23 @@ function NoticeDetailWrapper() {
   );
 }
 
+function SystemStatusWrapper() {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
+  if (isAuthenticated) {
+    return (
+      <DashboardLayout>
+        <SystemStatusPage />
+      </DashboardLayout>
+    );
+  }
+  return (
+    <MainLayout>
+      <SystemStatusPage />
+    </MainLayout>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
@@ -49,8 +67,9 @@ export default function App() {
         <Route path="dashboard" element={<DashboardRedirect />} />
       </Route>
 
-      {/* Notice detail (smartly uses Sidebar when signed in, Navbar when public) */}
+      {/* Notice detail & system status (Sidebar when signed in, Navbar when public) */}
       <Route path="notices/:id" element={<NoticeDetailWrapper />} />
+      <Route path="system" element={<SystemStatusWrapper />} />
 
       {/* Protected portal workspace with modern sidebar layout */}
       <Route

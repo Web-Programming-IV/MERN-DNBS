@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Activity,
   ArrowRight,
+  BarChart3,
   BellRing,
   BookOpen,
   Building2,
@@ -27,6 +29,36 @@ const HIGHLIGHTS = [
   { icon: GraduationCap, tone: 'examination', title: 'Examination Alerts', text: 'Mid-semester & final schedules, seating plans, and urgent hall ticket notifications.' },
   { icon: PartyPopper, tone: 'events', title: 'Events & Workshops', text: 'Hackathons, symposiums, clubs, guest lectures, and cultural announcements.' },
   { icon: Building2, tone: 'department', title: 'Department Targeting', text: 'Every student receives curated circulars for their department plus campus-wide notices.' },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    icon: Shield,
+    title: 'Draft, Schedule & Publish',
+    text: 'Administrators compose circulars with priority levels, department targets, pinning, and automatic publish/expiry windows.',
+  },
+  {
+    step: '02',
+    icon: Radio,
+    title: 'Instant Department Broadcast',
+    text: 'Authenticated Socket.IO rooms push live alerts, unread badges, and toast notifications straight to the right students.',
+  },
+  {
+    step: '03',
+    icon: BarChart3,
+    title: 'Explore & Analyze Live Data',
+    text: 'MongoDB Atlas aggregation pipelines power real-time search, multi-facet filtering, pagination, and department analytics.',
+  },
+];
+
+const TECH_STACK = [
+  { name: 'MongoDB Atlas', color: '#10b981' },
+  { name: 'Express.js v4', color: '#64748b' },
+  { name: 'React 18 + Vite', color: '#3b82f6' },
+  { name: 'Node.js', color: '#22c55e' },
+  { name: 'JWT + Bcrypt', color: '#f59e0b' },
+  { name: 'Socket.IO', color: '#8b5cf6' },
 ];
 
 const DEPARTMENTS_LIST = ['CSE', 'IT', 'AI&DS', 'ECE', 'EEE', 'MECH', 'CIVIL', 'MBA'];
@@ -55,12 +87,17 @@ export default function HomePage() {
         <div className="hero-glow-2" aria-hidden="true" />
         <div className="container hero-grid">
           <div>
-            <span className="hero-eyebrow">
-              <Sparkles size={13} /> Official Campus Communication Platform
-            </span>
+            <div className="hero-subbrand">
+              <span className="institution-tag">
+                <GraduationCap size={13} /> Hindustan Institute of Technology
+              </span>
+              <span className="hero-eyebrow" style={{ marginBottom: 0 }}>
+                <Sparkles size={12} /> Official Campus Portal
+              </span>
+            </div>
             <h1>Digital Notice Board System</h1>
             <p className="hero-lead">
-              A modern, real-time campus portal delivering academic announcements, examination alerts,
+              A unified, real-time campus communication platform delivering academic announcements, examination alerts,
               events, and targeted department-wise notices — powered by MongoDB Atlas, JWT security, and Socket.IO live sync.
             </p>
             <div className="hero-actions">
@@ -92,7 +129,7 @@ export default function HomePage() {
                 <span>Public Active</span>
               </div>
               <div className="hero-stat">
-                <strong>8</strong>
+                <strong>{DEPARTMENTS_LIST.length}</strong>
                 <span>Departments</span>
               </div>
               <div className="hero-stat">
@@ -107,7 +144,7 @@ export default function HomePage() {
               <div className="window-dots" aria-hidden="true">
                 <span /><span /><span />
               </div>
-              <span>dnbs-platform-features</span>
+              <span>dnbs-platform-capabilities</span>
             </div>
             <div className="hero-stack-list">
               <div className="hero-stack-item">
@@ -125,17 +162,17 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="hero-stack-item">
-                <div className="stack-letter e"><Database size={18} /></div>
+                <div className="stack-letter e"><BarChart3 size={18} /></div>
                 <div style={{ flex: 1 }}>
-                  <strong>MongoDB Atlas Explorer</strong>
-                  <span>Dynamic search, multi-facet filters, sorting &amp; live counts</span>
+                  <strong>MongoDB Aggregation Analytics</strong>
+                  <span>Department, priority, category stats, trends &amp; pagination</span>
                 </div>
               </div>
               <div className="hero-stack-item">
                 <div className="stack-letter n"><ShieldCheck size={18} /></div>
                 <div style={{ flex: 1 }}>
-                  <strong>JWT &amp; Bcrypt Security</strong>
-                  <span>Protected REST routes &amp; authenticated WebSocket rooms</span>
+                  <strong>JWT &amp; Cloud-Ready Security</strong>
+                  <span>Protected REST APIs, strict CORS &amp; Render/Vercel ready</span>
                 </div>
               </div>
             </div>
@@ -148,7 +185,14 @@ export default function HomePage() {
           <span className="dept-strip-label">Supported Departments</span>
           <div className="dept-strip-list">
             {DEPARTMENTS_LIST.map((dept) => (
-              <span key={dept} className="dept-pill">{dept}</span>
+              <Link
+                key={dept}
+                to={isAuthenticated ? '/explorer' : '/login'}
+                className="dept-pill"
+                title={`View notices for ${dept}`}
+              >
+                {dept}
+              </Link>
             ))}
           </div>
         </div>
@@ -176,6 +220,44 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <span className="section-eyebrow">How DNBS Works</span>
+              <h2>Built for Speed, Clarity &amp; Real-Time Reach</h2>
+              <p>From creation to department delivery and MongoDB analytics in one seamless campus workflow.</p>
+            </div>
+            <Link to="/system" className="btn btn-secondary btn-sm">
+              <Activity size={14} /> Explore REST API &amp; Status
+            </Link>
+          </div>
+          <div className="workflow-grid">
+            {WORKFLOW_STEPS.map(({ step, icon: Icon, title, text }) => (
+              <div key={step} className="card workflow-card">
+                <div className="row-between">
+                  <span className="workflow-step-badge">{step}</span>
+                  <Icon size={20} style={{ color: 'var(--brand)' }} />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-2" style={{ paddingTop: '1.6rem' }}>
+            <div className="tech-ribbon">
+              {TECH_STACK.map((t) => (
+                <span key={t.name} className="tech-chip">
+                  <span className="tech-chip-dot" style={{ background: t.color }} />
+                  {t.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="container">
           <div className="section-header">
             <div>
@@ -207,6 +289,30 @@ export default function HomePage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="home-cta-card">
+            <div>
+              <span className="institution-tag">
+                <GraduationCap size={13} /> Hindustan Institute of Technology
+              </span>
+              <h2>Never miss an important campus update again.</h2>
+              <p>
+                Access department-specific exam schedules, project reviews, event registrations, and instant Socket.IO alerts from desktop or mobile.
+              </p>
+            </div>
+            <div className="row" style={{ gap: '0.6rem' }}>
+              <Link to={isAuthenticated ? dashboardPath : '/register'} className="btn btn-white btn-lg">
+                {isAuthenticated ? 'Open My Portal' : 'Get Started Free'} <ArrowRight size={16} />
+              </Link>
+              <Link to="/system" className="btn btn-outline-light btn-lg">
+                <Activity size={16} /> System Status
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

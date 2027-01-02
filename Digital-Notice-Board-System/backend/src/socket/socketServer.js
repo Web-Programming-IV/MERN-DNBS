@@ -2,6 +2,7 @@ import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { env } from '../config/env.js';
+import { createCorsOptions } from '../config/cors.js';
 import { isDatabaseConnected } from '../config/db.js';
 
 let io = null;
@@ -84,15 +85,7 @@ function broadcastPresence() {
 
 export function initSocketServer(httpServer) {
   io = new Server(httpServer, {
-    cors: {
-      origin(origin, callback) {
-        if (!origin || env.clientOrigins.includes(origin)) {
-          return callback(null, true);
-        }
-        return callback(null, false);
-      },
-      credentials: true,
-    },
+    cors: createCorsOptions(),
     transports: ['websocket', 'polling'],
     pingInterval: 25000,
     pingTimeout: 20000,
